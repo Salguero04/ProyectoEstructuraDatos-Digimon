@@ -1,0 +1,4 @@
+# Archivos de configuración de NetBeans/Maven
+target/
+.nbproject/
+*.md
