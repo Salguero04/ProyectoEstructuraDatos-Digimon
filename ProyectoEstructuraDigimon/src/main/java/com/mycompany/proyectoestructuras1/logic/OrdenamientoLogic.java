@@ -19,11 +19,62 @@ public class OrdenamientoLogic {
         }
     }
 
-    public int[] burbujaConLog(int[] arr, JTextArea logArea) {
+    private String getDigimonNameByPower(int power) {
+        switch (power) {
+            case 320: return "agumon";
+            case 450: return "gabumon";
+            case 850: return "garurumon";
+            case 1500: return "greymon";
+            case 6800: return "angemon";
+            case 7200: return "patamon";
+            case 9500: return "metalgarurumon";
+            case 9800: return "wargreymon";
+            default: return "desconocido";
+        }
+    }
+
+    private void actualizarGrafico(int[] arr, javax.swing.JPanel panel) {
+        if (panel == null) return;
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            panel.removeAll();
+            for (int val : arr) {
+                javax.swing.JLabel lbl = new javax.swing.JLabel(String.valueOf(val), javax.swing.SwingConstants.CENTER);
+                lbl.setPreferredSize(new java.awt.Dimension(70, 70));
+                lbl.setOpaque(true);
+                lbl.setBackground(new java.awt.Color(135, 206, 250));
+                lbl.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.BLUE, 2));
+                lbl.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 16));
+                
+                // Intentar cargar la imagen
+                String imgName = "/" + getDigimonNameByPower(val) + ".png";
+                java.net.URL imgUrl = getClass().getResource(imgName);
+                if (imgUrl != null) {
+                    javax.swing.ImageIcon icon = new javax.swing.ImageIcon(imgUrl);
+                    java.awt.Image img = icon.getImage();
+                    java.awt.Image newimg = img.getScaledInstance(60, 60, java.awt.Image.SCALE_SMOOTH);
+                    lbl.setIcon(new javax.swing.ImageIcon(newimg));
+                    lbl.setText(""); // Ocultar el texto si hay imagen, o puedes dejarlo comentando esta linea
+                    lbl.setBackground(java.awt.Color.WHITE); // Fondo blanco para imágenes transparentes
+                }
+                
+                panel.add(lbl);
+            }
+            panel.revalidate();
+            panel.repaint();
+        });
+        try {
+            Thread.sleep(600); // Pausa de 600ms para animar visualmente
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public int[] burbujaConLog(int[] arr, JTextArea logArea, javax.swing.JPanel panelGrafico) {
         int[] a = arr.clone();
         int n = a.length;
         log(logArea, "[INICIO] Ordenamiento Burbuja iniciado. Elementos: " + n);
         log(logArea, "Arreglo inicial: " + Arrays.toString(a));
+        actualizarGrafico(a, panelGrafico);
         
         for (int i = 0; i < n - 1; i++) {
             log(logArea, "[PASADA " + (i + 1) + "]");
@@ -35,6 +86,7 @@ public class OrdenamientoLogic {
                     a[j] = a[j + 1];
                     a[j + 1] = temp;
                     cambio = true;
+                    actualizarGrafico(a, panelGrafico);
                 } else {
                     log(logArea, "  Comparando [" + a[j] + "] vs [" + a[j + 1] + "] → sin cambio");
                 }
@@ -49,11 +101,12 @@ public class OrdenamientoLogic {
         return a;
     }
 
-    public int[] seleccionConLog(int[] arr, JTextArea logArea) {
+    public int[] seleccionConLog(int[] arr, JTextArea logArea, javax.swing.JPanel panelGrafico) {
         int[] a = arr.clone();
         int n = a.length;
         log(logArea, "[INICIO] Ordenamiento Selección iniciado.");
         log(logArea, "Arreglo inicial: " + Arrays.toString(a));
+        actualizarGrafico(a, panelGrafico);
         
         for (int i = 0; i < n - 1; i++) {
             int minIdx = i;
@@ -68,6 +121,7 @@ public class OrdenamientoLogic {
                 a[i] = a[minIdx];
                 a[minIdx] = temp;
                 log(logArea, "  Intercambiando posición [" + i + "] con [" + minIdx + "]");
+                actualizarGrafico(a, panelGrafico);
             }
             log(logArea, "  Estado: " + Arrays.toString(a));
         }
@@ -75,11 +129,12 @@ public class OrdenamientoLogic {
         return a;
     }
 
-    public int[] insercionConLog(int[] arr, JTextArea logArea) {
+    public int[] insercionConLog(int[] arr, JTextArea logArea, javax.swing.JPanel panelGrafico) {
         int[] a = arr.clone();
         int n = a.length;
         log(logArea, "[INICIO] Ordenamiento Inserción iniciado.");
         log(logArea, "Arreglo inicial: " + Arrays.toString(a));
+        actualizarGrafico(a, panelGrafico);
         
         for (int i = 1; i < n; i++) {
             int clave = a[i];
@@ -88,20 +143,23 @@ public class OrdenamientoLogic {
             while (j >= 0 && a[j] > clave) {
                 a[j + 1] = a[j];
                 log(logArea, "  Desplazando " + a[j] + " una posición a la derecha");
+                actualizarGrafico(a, panelGrafico);
                 j--;
             }
             a[j + 1] = clave;
             log(logArea, "  Inserción en posición [" + (j + 1) + "]");
+            actualizarGrafico(a, panelGrafico);
             log(logArea, "  Estado: " + Arrays.toString(a));
         }
         log(logArea, "[RESULTADO] " + Arrays.toString(a));
         return a;
     }
 
-    public void quicksortConLog(int[] a, int bajo, int alto, JTextArea logArea) {
+    public void quicksortConLog(int[] a, int bajo, int alto, JTextArea logArea, javax.swing.JPanel panelGrafico) {
         if (bajo == 0 && alto == a.length - 1) {
             log(logArea, "[INICIO] Quicksort iniciado.");
             log(logArea, "Arreglo inicial: " + Arrays.toString(a));
+            actualizarGrafico(a, panelGrafico);
         }
         
         if (bajo < alto) {
@@ -115,6 +173,7 @@ public class OrdenamientoLogic {
                     a[i] = a[j];
                     a[j] = temp;
                     log(logArea, "  " + a[i] + " ≤ " + pivote + " → mover a la izquierda");
+                    if (i != j) actualizarGrafico(a, panelGrafico);
                 }
             }
             int temp = a[i + 1];
@@ -122,13 +181,15 @@ public class OrdenamientoLogic {
             a[alto] = temp;
             int pi = i + 1;
             log(logArea, "  Pivote colocado en [" + pi + "]. Estado parcial: " + Arrays.toString(a));
+            actualizarGrafico(a, panelGrafico);
             
-            quicksortConLog(a, bajo, pi - 1, logArea);
-            quicksortConLog(a, pi + 1, alto, logArea);
+            quicksortConLog(a, bajo, pi - 1, logArea, panelGrafico);
+            quicksortConLog(a, pi + 1, alto, logArea, panelGrafico);
         }
         
         if (bajo == 0 && alto == a.length - 1) {
             log(logArea, "[RESULTADO] " + Arrays.toString(a));
+            actualizarGrafico(a, panelGrafico);
         }
     }
 }

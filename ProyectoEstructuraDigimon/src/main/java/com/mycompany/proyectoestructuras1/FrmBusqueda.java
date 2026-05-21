@@ -12,7 +12,7 @@ public class FrmBusqueda extends JFrame {
     private JTextArea rtbLog;
 
     // Datos Demo
-    private String[] nombresDigipedia = {"Agumon", "Angewomon", "Gabumon", "Greymon", "Patamon", "WarGreymon"};
+    private String[] nombresDigipedia = {"Agumon", "Angemon", "Gabumon", "Greymon", "Patamon", "WarGreymon"};
     private int[] poderesDigipedia = {320, 380, 450, 1500, 7200, 9800}; // Debe estar ordenado para Binaria
 
     public FrmBusqueda() {
@@ -51,22 +51,55 @@ public class FrmBusqueda extends JFrame {
         lblCentral.setForeground(new Color(0, 102, 204));
         lblCentral.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
 
-        // Tabla con los datos disponibles para buscar
-        String[] columnNames = {"Digimon", "Nivel de Poder"};
-        Object[][] data = new Object[nombresDigipedia.length][2];
+        // Lista gráfica de Digimons
+        JPanel pnlDigimonList = new JPanel(new GridLayout(2, 3, 10, 10)); // 2 filas, 3 columnas
+        pnlDigimonList.setBackground(Color.WHITE);
+        
         for (int i = 0; i < nombresDigipedia.length; i++) {
-            data[i][0] = nombresDigipedia[i];
-            data[i][1] = poderesDigipedia[i];
+            JPanel card = new JPanel();
+            card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+            card.setBackground(new Color(240, 248, 255)); // Azul muy claro
+            card.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(100, 149, 237), 2),
+                BorderFactory.createEmptyBorder(10, 10, 10, 10)
+            ));
+            
+            JLabel lblImg = new JLabel();
+            lblImg.setAlignmentX(Component.CENTER_ALIGNMENT);
+            
+            // Intentar cargar la imagen
+            String imgName = "/" + nombresDigipedia[i].toLowerCase() + ".png";
+            java.net.URL imgUrl = getClass().getResource(imgName);
+            if (imgUrl != null) {
+                ImageIcon icon = new ImageIcon(imgUrl);
+                Image img = icon.getImage().getScaledInstance(70, 70, Image.SCALE_SMOOTH);
+                lblImg.setIcon(new ImageIcon(img));
+            } else {
+                lblImg.setText("[?]");
+                lblImg.setFont(new Font("SansSerif", Font.BOLD, 24));
+                lblImg.setForeground(Color.GRAY);
+            }
+            
+            JLabel lblNombre = new JLabel(nombresDigipedia[i], SwingConstants.CENTER);
+            lblNombre.setFont(new Font("SansSerif", Font.BOLD, 16));
+            lblNombre.setAlignmentX(Component.CENTER_ALIGNMENT);
+            lblNombre.setForeground(new Color(25, 25, 112)); // Midnight Blue
+            
+            JLabel lblPoder = new JLabel("Poder: " + poderesDigipedia[i], SwingConstants.CENTER);
+            lblPoder.setFont(new Font("Consolas", Font.BOLD, 14));
+            lblPoder.setForeground(new Color(139, 0, 0)); // Dark Red
+            lblPoder.setAlignmentX(Component.CENTER_ALIGNMENT);
+            
+            card.add(lblImg);
+            card.add(Box.createVerticalStrut(10));
+            card.add(lblNombre);
+            card.add(lblPoder);
+            
+            pnlDigimonList.add(card);
         }
-        JTable table = new JTable(data, columnNames);
-        table.setFillsViewportHeight(true);
-        table.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        table.setRowHeight(25);
-        table.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 14));
-        table.getTableHeader().setBackground(new Color(220, 230, 245));
-        table.setEnabled(false); // Solo lectura
-        JScrollPane scrollTable = new JScrollPane(table);
-        scrollTable.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.GRAY), "Digimons Registrados", 0, 0, new Font("SansSerif", Font.BOLD, 12), Color.DARK_GRAY));
+        
+        JScrollPane scrollTable = new JScrollPane(pnlDigimonList);
+        scrollTable.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.GRAY), "Digimons Registrados (DigiPedia)", 0, 0, new Font("SansSerif", Font.BOLD, 14), Color.DARK_GRAY));
         
         // Console Log Panel (Abajo)
         rtbLog = new JTextArea();

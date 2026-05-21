@@ -28,9 +28,9 @@ public class FrmLogin extends JFrame {
 
         // Títulos
         JLabel lblTitulo1 = crearLabelBlanco("BIENVENIDOS AL SISTEMA", 20, Font.BOLD);
-        JLabel lblTitulo2 = crearLabelBlanco("ESTRUCTURA DE DATOS", 14, Font.PLAIN);
-        JLabel lblTitulo3 = crearLabelBlanco("CURSO SOF-S-MA-3-1", 14, Font.PLAIN);
-        JLabel lblTitulo4 = crearLabelBlanco("GRUPO No 1", 14, Font.PLAIN);
+        JLabel lblTitulo2 = crearLabelBlanco("Proyecto de estructura de Datos", 14, Font.PLAIN);
+        JLabel lblTitulo3 = crearLabelBlanco("CURSO SOFT NO 3-3", 14, Font.PLAIN);
+        JLabel lblTitulo4 = crearLabelBlanco("GRUPO #2", 14, Font.PLAIN);
 
         // Panel de Formulario
         JPanel formPanel = new JPanel(new GridLayout(3, 2, 10, 15));

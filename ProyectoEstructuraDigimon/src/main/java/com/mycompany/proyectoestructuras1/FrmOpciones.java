@@ -62,6 +62,17 @@ public class FrmOpciones extends JFrame {
         lblCentral.setForeground(new Color(0, 102, 204));
         contentPanel.add(lblCentral, gbc);
 
+        gbc.gridy = 2;
+        gbc.insets = new Insets(5, 10, 5, 10);
+        JLabel lblInt1 = new JLabel("> Chalen Gordillo Adrián Arturo");
+        lblInt1.setFont(new Font("SansSerif", Font.PLAIN, 18));
+        contentPanel.add(lblInt1, gbc);
+
+        gbc.gridy = 3;
+        JLabel lblInt2 = new JLabel("> Gómez Bermeo Carlos Luis");
+        lblInt2.setFont(new Font("SansSerif", Font.PLAIN, 18));
+        contentPanel.add(lblInt2, gbc);
+
         add(menuPanel, BorderLayout.WEST);
         add(contentPanel, BorderLayout.CENTER);
 

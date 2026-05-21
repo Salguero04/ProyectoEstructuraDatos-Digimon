@@ -10,6 +10,7 @@ public class FrmOrdenamiento extends JFrame {
 
     private OrdenamientoLogic logica;
     private JTextArea rtbLog;
+    private JPanel pnlVisualizacion;
 
     public FrmOrdenamiento() {
         logica = new OrdenamientoLogic();
@@ -62,7 +63,13 @@ public class FrmOrdenamiento extends JFrame {
         scrollLog.setPreferredSize(new Dimension(0, 300));
         scrollLog.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.GRAY), "Log del Torneo Digital - Ordenamiento", 0, 0, new Font("SansSerif", Font.BOLD, 12), Color.DARK_GRAY));
 
+        // Panel de Visualización (Centro)
+        pnlVisualizacion = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        pnlVisualizacion.setBackground(Color.WHITE);
+        pnlVisualizacion.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY), "Visualización de Digimons", 0, 0, new Font("SansSerif", Font.BOLD, 14), Color.DARK_GRAY));
+
         contentPanel.add(lblCentral, BorderLayout.NORTH);
+        contentPanel.add(pnlVisualizacion, BorderLayout.CENTER);
         contentPanel.add(scrollLog, BorderLayout.SOUTH);
 
         add(menuPanel, BorderLayout.WEST);
@@ -76,26 +83,38 @@ public class FrmOrdenamiento extends JFrame {
 
         btnBurbuja.addActionListener(e -> {
             rtbLog.setText("");
+            pnlVisualizacion.removeAll();
+            pnlVisualizacion.revalidate();
+            pnlVisualizacion.repaint();
             int[] arr = logica.generarArregloDemo();
-            logica.burbujaConLog(arr, rtbLog);
+            new Thread(() -> logica.burbujaConLog(arr, rtbLog, pnlVisualizacion)).start();
         });
 
         btnSeleccion.addActionListener(e -> {
             rtbLog.setText("");
+            pnlVisualizacion.removeAll();
+            pnlVisualizacion.revalidate();
+            pnlVisualizacion.repaint();
             int[] arr = logica.generarArregloDemo();
-            logica.seleccionConLog(arr, rtbLog);
+            new Thread(() -> logica.seleccionConLog(arr, rtbLog, pnlVisualizacion)).start();
         });
 
         btnInsercion.addActionListener(e -> {
             rtbLog.setText("");
+            pnlVisualizacion.removeAll();
+            pnlVisualizacion.revalidate();
+            pnlVisualizacion.repaint();
             int[] arr = logica.generarArregloDemo();
-            logica.insercionConLog(arr, rtbLog);
+            new Thread(() -> logica.insercionConLog(arr, rtbLog, pnlVisualizacion)).start();
         });
 
         btnQuicksort.addActionListener(e -> {
             rtbLog.setText("");
+            pnlVisualizacion.removeAll();
+            pnlVisualizacion.revalidate();
+            pnlVisualizacion.repaint();
             int[] arr = logica.generarArregloDemo();
-            logica.quicksortConLog(arr, 0, arr.length - 1, rtbLog);
+            new Thread(() -> logica.quicksortConLog(arr, 0, arr.length - 1, rtbLog, pnlVisualizacion)).start();
         });
     }
 
