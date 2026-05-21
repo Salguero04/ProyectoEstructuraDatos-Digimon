@@ -1,39 +1,39 @@
-# Proyecto de Estructuras de Datos - DigiWorld Hub
+# Proyecto Académico de Estructuras de Datos - DigiWorld Hub
 
 ## Descripción del Proyecto
-Este proyecto es una aplicación de escritorio desarrollada en **Java Swing**, diseñada para ilustrar de manera visual y práctica el funcionamiento de diversas estructuras de datos y algoritmos computacionales. Para mejorar la experiencia de usuario y facilitar el aprendizaje, el software utiliza una interfaz gamificada basada en la popular franquicia **Digimon**, respetando la identidad visual y los colores institucionales de la Universidad de Guayaquil (UG).
+Este proyecto es una aplicación de escritorio desarrollada en **Java Swing**, diseñada para ilustrar de manera visual y práctica el funcionamiento de diversas estructuras de datos y algoritmos computacionales. Para mejorar la experiencia interactiva, el software utiliza una interfaz gamificada basada en la franquicia **Digimon**, respetando la identidad visual y los colores institucionales de la Universidad de Guayaquil (UG).
 
-## Dinámica de Trabajo (Relación Cliente - Desarrollador)
-Este software fue construido bajo una simulación de entorno profesional ágil, donde el **Grupo #2** fungió como el "Cliente" (o Product Owner), y mi persona actuó como el "Ingeniero de Software" encargado de liderar y desarrollar el producto.
+El sistema incluye interfaces gráficas animadas donde los "Digimons" y sus niveles de poder representan los datos que se procesan a través de los diferentes algoritmos. 
 
-### El Cliente (Grupo #2)
-**Integrantes:** Adrián Arturo Chalen Gordillo y Carlos Luis Gómez Bermeo.
-Como clientes, ellos definieron la visión del producto y me proporcionaron los siguientes insumos clave:
-* **Idea clara y Objetivo:** Gamificar la enseñanza de las Estructuras de Datos utilizando la temática de Digimon.
-* **Alcance (Scope):** Módulos exactos requeridos (Ordenamiento, Búsqueda, Recursividad, Arreglos).
-* **Público Objetivo:** Estudiantes universitarios de la asignatura de Estructuras de Datos.
-* **Referentes o Competencia:** Ejemplos de interfaces educativas vs el estilo de videojuegos retro.
-* **Identidad de Marca:** Uso obligatorio de los colores representativos de la Universidad de Guayaquil (UG).
-* **Plazos Estimados:** Fechas de entrega y expectativas de tiempo para el proyecto final.
+## Autoría y Roles del Proyecto
+Este software fue desarrollado como una colaboración, en la que el proyecto pertenece íntegramente al **Grupo #2**, quienes aportaron toda la planificación, reglas y diseño conceptual. La programación técnica fue realizada bajo sus directrices.
 
-### El Desarrollador
-**Ingeniero de Software:** Mario Alexander Salguero Castillo.
-A partir de los requerimientos y la visión del cliente, tomé el rol técnico y metodológico, haciéndome cargo de:
-* **Levantamiento del Brief (Briefing):** Formalización de la necesidad del cliente.
-* **Fase de Descubrimiento:** Aterrizar las expectativas a la viabilidad tecnológica en Java.
-* **Especificación de Requisitos de Software (SRS):** Redacción técnica de las restricciones y funcionales del sistema.
-* **Product Backlog:** Desglose del trabajo, priorización y planificación de los entregables.
-* **Programación (Coding):** Arquitectura total en Java Swing, aplicación del paradigma POO, manejo de hilos de procesamiento (`Threads`) para animación de la interfaz gráfica y desarrollo lógico de los algoritmos.
+**Propietarios del Proyecto (Grupo #2)**
+* Adrián Arturo Chalen Gordillo
+* Carlos Luis Gómez Bermeo
 
-## Especificaciones Técnicas
-La aplicación aplica el patrón de separación de responsabilidades (capa de presentación separada de la lógica de negocio).
-1. **Módulo de Ordenamiento:** Implementación algorítmica de métodos de ordenamiento (`Burbuja`, `Selección`, `Inserción`, `Quicksort`). Incluye un motor de renderizado asíncrono para visualizar el intercambio de avatares en tiempo real.
-2. **Módulo de Búsqueda:** Búsqueda Secuencial y Binaria integradas a una galería visual responsiva creada con `GridLayout`.
-3. **Módulo de Arreglos (DigiArchivo):** Gestión de operaciones CRUD en estructuras estáticas.
-4. **Módulo de Recursividad:** Demostración lógica matemática utilizando el paradigma recursivo.
+Ellos fueron los encargados de proveer todos los insumos necesarios para la creación de esta aplicación, definiendo:
+* **Idea clara y Objetivo:** Gamificar la enseñanza de las Estructuras de Datos.
+* **Alcance (Scope):** Selección de los módulos exactos requeridos (Ordenamiento, Búsqueda, Recursividad, Arreglos).
+* **Público Objetivo:** Estudiantes universitarios de la asignatura.
+* **Referentes y Diseño:** Uso de la paleta de colores de la UG y la temática "Digimon".
+* **Plazos Estimados.**
+
+**Desarrollo Técnico y Programación:**
+* Mario Alexander Salguero Castillo (Estudiante de Ingeniería en Software)
+
+Basándome estrictamente en los criterios y la visión provista por el Grupo #2, me encargué de materializar la aplicación. Realicé el Levantamiento del Brief, Fase de Descubrimiento, Especificación de Requisitos de Software (SRS), el Product Backlog y toda la arquitectura del código fuente en Java.
+
+## Contenido Técnico y Módulos
+La aplicación aplica un patrón de diseño que separa la capa de presentación visual de la lógica algorítmica.
+
+1. **Módulo de Ordenamiento:** Implementación de los métodos `Burbuja`, `Selección`, `Inserción` y `Quicksort`. Incluye un motor de renderizado asíncrono que utiliza hilos (`Threads`) para visualizar el intercambio de los avatares Digimon en vivo mientras se ordenan según su nivel de poder.
+2. **Módulo de Búsqueda:** Demostración de algoritmos de **Búsqueda Secuencial** y **Búsqueda Binaria**. Incluye una galería visual (`GridLayout`) que expone los Digimons registrados en la DigiPedia.
+3. **Módulo de Arreglos (DigiArchivo):** Gestión de operaciones básicas CRUD (Crear, Leer, Actualizar, Eliminar) implementadas nativamente sobre estructuras de datos estáticas (Arreglos).
+4. **Módulo de Recursividad:** Demostración visual de la lógica matemática utilizando el paradigma de programación recursiva.
 
 ## Información del Repositorio y Contacto
-* **Desarrollador (Software Engineer):** Mario Alexander Salguero Castillo
+* **Desarrollador (Estudiante de Ingeniería en Software):** Mario Alexander Salguero Castillo
 * **Email de Contacto:** msalguerocastillo@gmail.com
 * **Usuario GitHub:** Salguero04
 * **Repositorio Oficial:** [https://github.com/Salguero04/ProyectoEstructuraDatos-Digimon](https://github.com/Salguero04/ProyectoEstructuraDatos-Digimon)
